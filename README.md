@@ -89,9 +89,8 @@ adjunta**.
 
 | Integrante | Qué hizo |
 |---|---|
-| [nombre 1] | [p. ej., limpieza de datos, estimación principal, verificación] |
-| [nombre 2] | |
-| [nombre 3] | |
+| Romina Estephania Mèndez Gonzàlez | [p. ej., limpieza de datos, estimación principal, verificación] |
+
 
 ## Referencias
 
