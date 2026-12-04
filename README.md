@@ -2,7 +2,7 @@
 
 **Econometría I — Facultad de Ciencias, UNAM · Semestre 2027-I**
 
-**Equipo:** [nombre 1], [nombre 2], [nombre 3]
+**Equipo:** Méndez González Romina Estephania
 
 ---
 
