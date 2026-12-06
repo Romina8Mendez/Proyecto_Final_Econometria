@@ -1,4 +1,4 @@
-# [Título del proyecto]
+# Accesibilidad al transporte público y desarrollo comercial en Iztapalapa: un análisis econométrico mediante modelos de elección binaria.
 
 **Econometría I — Facultad de Ciencias, UNAM · Semestre 2027-I**
 
@@ -8,9 +8,7 @@
 
 ## Pregunta empírica
 
-> [Una pregunta, no un tema. Debe poder contestarse con los datos que se listan
-> abajo. Ejemplo: «¿Reduce la asistencia a preescolar la probabilidad de repetir
-> primer año de primaria?», no «educación temprana en México».]
+> 
 
 ## Datos
 
