@@ -8,7 +8,7 @@
 
 ## Pregunta empírica
 
-> 
+> ¿En qué medida la cercanía a las estaciones de la Línea 2 del Cablebús se relaciona con la probabilidad de que un establecimiento comercial, situado en Iztapalapa, presente una estructura comercial diferente a la de aquellos ubicados en zonas más alejadas de alguna estación del Cablebús?
 
 ## Datos
 
