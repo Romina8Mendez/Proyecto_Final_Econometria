@@ -138,11 +138,6 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 | `estacion_*` | Identidad de la estación de la Línea 2 más cercana. | 7 indicadores binarios (0/1). |
 | `ageb_id` | Clave geográfica de la AGEB; se conserva para futuros análisis espaciales. | Identificador; no es regresor. |
 
-En el primer cuaderno filtramos por las claves geográficas de Iztapalapa y por actividad económica, homologamos etiquetas y proyectamos los puntos del DENUE y del STE a un sistema azimutal equidistante local en metros. Calculamos las distancias a las siete estaciones y conservamos la menor, expresada en kilómetros. No recortamos los establecimientos a un radio de 500 m ni de 3.5 km; la distancia observada va de 0.013 a 8.441 km (media: 2.887 km).
-
-De los 52,990 comercios, 39,929 (75.35 %) no tienen entorno comercial registrado. Los conservamos como una categoría propia, pues eliminarlos supondría perder buena parte de la información. Los entornos registrados de baja frecuencia se agrupan en «otro», no en «sin registro». No interpretamos la falta de registro como prueba de que no exista un entorno comercial.
-
-La base original contiene 50,110 establecimientos en el primer estrato (94.57 %). Para seguir el ejercicio de muestreo de la práctica de clase y reducir su predominio durante el ajuste, seleccionamos al azar el 14 % de dicho estrato, sin reemplazo, y mantenemos todos los demás. Así, el modelo utiliza 7,015 establecimientos de hasta cinco personas y 2,880 de estratos superiores. Esta decisión reduce el costo computacional, pero **modifica la composición de la muestra**: los comercios de seis o más personas pasan de representar el 5.43 % al 29.11 %. Por ello, las probabilidades estimadas corresponden a la submuestra y no deben extrapolarse directamente a todos los establecimientos de Iztapalapa.
 
 ## Modelo y estimador
 
