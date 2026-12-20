@@ -204,13 +204,48 @@ Estas verificaciones revisan coherencia matemática, pero no sustituyen la evalu
 Los notebooks pueden ejecutarse en Google Colab o en un entorno de Python con Jupyter. Desde el repositorio del proyecto, una vez descargado, deben estar disponibles las bases originales. La URL del repositorio no se incluye porque no figura en los archivos adjuntos. Si se trabaja localmente, pueden instalarse las dependencias con:
 
 ```bash
-pip install pandas numpy geopandas pyproj matplotlib seaborn scipy statsmodels joblib threadpoolctl ipython
+#Configuramos nuestro nombre y correo electrónico asociados a GitHub
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu-correo@ejemplo.com"
+
+#Luego verificamos que Git y Git LFS estén instalados
+git --version
+git lfs version
+
+#Habilitamos Git LFS para gestionar las bases de datos de gran tamaño
+git lfs install
+
+#Y Accedemos a la carpeta donde deseamos almacenar el proyecto (OBS: Sustituir la siguiente ruta por la correspondiente a nuestro equipo)
+cd "C:/Users/TuUsuario/Documents"
+
+#Clonamos el repositorio sin descargar simultáneamente los archivos pesados
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Romina8Mendez/Proyecto_Final_Econometria.git
+
+#Accedemos a la carpeta del repositorio:
+cd Proyecto_Final_Econometria
+
+#Descargamos los archivos de gran tamaño gestionados por Git LFS:
+git lfs pull
+
+#Ahora consultamos los archivos gestionados mediante Git LFS:
+git lfs ls-files
+
+#Y verificamos la integridad de los archivos descargados:
+git lfs fsck
+
+#Finalmente comprobamos el estado del repositorio:
+git status
 ```
 
 1. Subir `denue_inegi_09_.csv` y los cinco componentes de `STE_Cablebus_estaciones` al directorio de trabajo de Colab. Si no se dispone de ellos, consultar los portales oficiales indicados en Datos y recuperar las mismas ediciones. Una edición distinta puede producir otros resultados.
 2. Ejecutar `01_Preparacion_bases_Cablebus_sin_limite (2).ipynb`. Genera `base_Ordinal_Logit.csv`.
 3. Subir ese CSV al entorno del segundo cuaderno y ejecutar `02_Logit_Ordinal_Cablebus_Optimizado (2).ipynb` hasta la sección 5.4. Conserva el modelo ajustado en `OLM_01_model.pkl` y muestra los cuadros, predicciones y figuras de efectos marginales en el cuaderno.
 4. Antes de ejecutar la última celda de conclusiones, completar el cálculo de los intervalos de los AME y el diagnóstico de pendientes proporcionales, o sustituir dicha celda por una discusión que no dependa de objetos inexistentes.
+
+
+1. `código/01_Preparacion_bases_Cablebus.ipynb` — Integramos las bases del DENUE y del STE para identificar los establecimientos comerciales de Iztapalapa y calcular su distancia a la estación más cercana de la Línea 2 del Cablebús. Construimos los indicadores binarios de las variables nominales y obtenemos una base de 52,990 establecimientos y 37 columnas, lista para la estimación econométrica.
+
+2. `código/02_Logit_Ordinal_Cablebus.ipynb` — Estimamos mediante máxima verosimilitud un modelo Logit ordinal con 30 regresores y una submuestra de 9,895 establecimientos. Analizamos la significancia estadística de los coeficientes, calculamos las probabilidades por estrato de personal ocupado y obtenemos los efectos marginales para comprender cómo se relaciona la distancia con la escala de los establecimientos comerciales.
 
 **Semilla aleatoria:** 42. **Tiempo de ejecución:** no se registró un tiempo total verificable; depende del equipo y de la optimización. El ajuste guardado requirió 256 iteraciones.
 
