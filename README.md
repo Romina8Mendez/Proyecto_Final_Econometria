@@ -119,11 +119,11 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 |---|---|
 | Fuente de establecimientos | INEGI, [Directorio Estadístico Nacional de Unidades Económicas (DENUE)](https://www.inegi.org.mx/app/mapa/denue/default.aspx). |
 | Fuente de estaciones | SEMOVI, [Ubicación de líneas y estaciones/paradas del STE](https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos). |
-| Archivos de origen | 	datos/[`denue_inegi_09_.csv`] y `STE_Cablebus_estaciones.shp`, con sus archivos complementarios `.shx`, `.dbf`, `.prj` y `.cpg`. |
-| Unidad de observación | Un establecimiento comercial registrado en el DENUE, ubicado en Iztapalapa, Ciudad de México. |
+| Archivos de origen | 	`datos/[denue_inegi_09_.csv]` y `datos/[STE_Cablebus_estaciones.shp]`, con sus archivos complementarios `datos/[STE_Cablebus_estaciones.shx]`, `datos/[STE_Cablebus_estaciones.dbf]`, `datos/[STE_Cablebus_estaciones.prj]`, `datos/[STE_Cablebus_estaciones.cpg]` |
+| Unidad de observación | Un establecimiento comercial registrado en el DENUE (noviembre, 2026), ubicado en Iztapalapa, Ciudad de México. |
 | Universo de estudio | Comercio al por menor (SCIAN 46) y preparación de alimentos y bebidas (SCIAN 722). |
-| Número de observaciones | 52,990 establecimientos en la base preparada; 9,895 en la submuestra del modelo. |
-| Periodo | Un único corte transversal. La edición exacta del DENUE y la fecha de descarga de la cartografía deben corroborarse en los archivos originales; no se construye una serie temporal. |
+| Número de observaciones | 52,990 establecimientos de acuerdo a la base exportada en el archivo `código/[01_Preparacion_bases_Cablebus.ipynb]`; pero 9,895 en la submuestra del modelo de acuerdo a nuestro archivo `código/[02_Logit_Ordinal_Cablebus.ipyn]`. |
+| Periodo | La edición del DENUE corresponde a diciembre de 2026 y la fecha de la cartografía del STE corresponden al año 2026 no se construye una serie temporal. |
 | Base derivada | `base_Ordinal_Logit.csv` (52,990 filas y 37 columnas). |
 
 ### Variables de interés
@@ -224,26 +224,29 @@ La ejecución disponible no exporta automáticamente todos los cuadros y figuras
 
 ## Declaración del uso de inteligencia artificial
 
-Se empleó ChatGPT para apoyar la revisión del código, la organización y redacción de la documentación, y la interpretación econométrica. Los resultados de la estimación provienen de las salidas guardadas de los cuadernos suministrados; los cálculos adicionales de razones de *odds*, proporciones e identidades se obtuvieron aritméticamente a partir de esos valores. No se generaron observaciones ni resultados de regresión ficticios.
+Se empleó ChatGPT como herramienta de apoyo en la elaboración, revisión y ejecución del código, principalmente en el primer cuaderno de Google Colab, ubicado en `código/01_Preparacion_bases_Cablebus.ipynb`; su uso se centró en la implementación del código para transformar las coordenadas geográficas de las bases de datos `DENUE` y `STE_Cablebus_Estaciones`, pasando del sistema de referencia EPSG:4326 a una proyección local Acimutal Equidistante, con la finalidad de calcular las distancias en línea recta, expresadas en metros, entre cada estación del Cablebús y cada establecimiento económico.
 
-Las referencias externas que se incluyen abajo se contrastaron con las fuentes institucionales, sus fichas públicas o las páginas originales de publicación. Los ejercicios de clase sirvieron de guía metodológica para la estimación ordinal. Queda pendiente completar la lista de verificación de reproducibilidad de la actividad y adjuntarla después de resolver las limitaciones indicadas.
+Asimismo, se recurrió a esta IA para plantear soluciones a los problemas de ejecución presentados en el segundo cuaderno, ubicado en `código/02_Logit_Ordinal_Cablebus.ipynb`. Dichos problemas surgieron durante la estimación del modelo logit ordinal, cuyo tiempo de ejecución superaba los cinco minutos, por ello, se optó por reagrupar determinadas categorías de las variables correspondientes al entorno, tipo de vialidad y clasificación SCIAN dentro de sus respectivas categorías de «Otros», con el propósito de reducir la dimensionalidad del modelo, disminuir la carga computacional y mejorar los tiempos de ejecución.
 
 ## Contribuciones
 
 | Integrante | Qué hizo |
 |---|---|
-| Romina Estephania Méndez González | Planteamiento de la pregunta, preparación y delimitación de las bases DENUE y STE, construcción de variables, estimación ordinal y análisis de resultados, con el apoyo de IA declarado. |
+| Romina Estephania Méndez González | Planteamiento de la pregunta, preparación y delimitación de las bases DENUE y STE, construcción de variables, estimación ordinal y análisis de resultados, con el apoyo de IA previamente declarado, así como de la clase práctica `Estimacion_OrdinalLogit` del curso Econometría I impartido por el profesor Benjamin Oliva |
 
 ## Referencias
 
 - Ganning, J., y Miller, M. M. (2020). Transit oriented development and retail: Is variation in success explained by a gap between theory and practice? *Transportation Research Part D: Transport and Environment, 85*, 102357. https://doi.org/10.1016/j.trd.2020.102357
-- INEGI. (s. f.). *Directorio Estadístico Nacional de Unidades Económicas (DENUE)*. https://www.inegi.org.mx/app/mapa/denue/default.aspx
+- Esri. (s. f.). *Acimutal equidistante*. https://doc.esri.com/es/arcgis-pro/latest/help/mapping/properties/azimuthal-equidistant.html
+- Instituto Nacional de Estadística y Geografía. (s.f.). *Directorio Estadístico Nacional de Unidades Económicas (DENUE)* 11/2026. https://www.inegi.org.mx/app/descarga/
+- Instituto Nacional de Estadística y Geografía. (2023, 28 de julio). *Sistema de Clasificación Industrial de América del Norte, México SCIAN 2023*. https://www.inegi.org.mx/scian/
 - McCullagh, P. (1980). Regression models for ordinal data. *Journal of the Royal Statistical Society: Series B, 42*(2), 109–142 (incluida la discusión). https://doi.org/10.1111/j.2517-6161.1980.tb01109.x
-- Secretaría de Movilidad de la Ciudad de México. (s. f.). *Ubicación de líneas y estaciones/paradas del Servicio de Transportes Eléctricos*. Portal de Datos Abiertos. https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos
+- Secretaría de Movilidad de la Ciudad de México. (2026, 1 de septiembre). *Ubicación de líneas y estaciones/paradas del Servicio de Transportes Eléctricos*. Portal de Datos Abiertos. https://datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos
+- Shrivastava, A. (2026, 26 de mayo). *Getting Started with PyProj in Python. LizardTech*. https://www.lizardtech.com/post/getting-started-with-pyproj-in-python
 - Statsmodels. (s. f.). *OrderedModel*. https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
 - Statsmodels. (s. f.). *OrderedModel.transform_threshold_params*. https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.transform_threshold_params.html
 
-**Material de clase:** práctica `Estimacion_OrdinalLogit` de Econometría I, Facultad de Ciencias, UNAM.
+
 
 
 
