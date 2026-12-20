@@ -201,7 +201,7 @@ Estas verificaciones revisan coherencia matemática, pero no sustituyen la evalu
 
 ## Cómo reproducir
 
-Los notebooks pueden ejecutarse en Google Colab o en un entorno de Python con Jupyter. Desde el repositorio del proyecto, una vez descargado, deben estar disponibles las bases originales. La URL del repositorio no se incluye porque no figura en los archivos adjuntos. Si se trabaja localmente, pueden instalarse las dependencias con:
+Para reproducir el proyecto de manera local, clonamos el repositorio de GitHub mediante Git Bash; no obstante, debido al tamaño de las bases de datos, utilizamos Git LFS para gestionar su descarga y garantizar que los archivos estén completos antes de ejecutar los cuadernos de trabajo. A continuación, se describen los pasos para configurar Git, descargar el repositorio y publicar futuras modificaciones:
 
 ```bash
 #Configuramos nuestro nombre y correo electrónico asociados a GitHub
@@ -237,15 +237,19 @@ git lfs fsck
 git status
 ```
 
-1. Subir `denue_inegi_09_.csv` y los cinco componentes de `STE_Cablebus_estaciones` al directorio de trabajo de Colab. Si no se dispone de ellos, consultar los portales oficiales indicados en Datos y recuperar las mismas ediciones. Una edición distinta puede producir otros resultados.
-2. Ejecutar `01_Preparacion_bases_Cablebus_sin_limite (2).ipynb`. Genera `base_Ordinal_Logit.csv`.
-3. Subir ese CSV al entorno del segundo cuaderno y ejecutar `02_Logit_Ordinal_Cablebus_Optimizado (2).ipynb` hasta la sección 5.4. Conserva el modelo ajustado en `OLM_01_model.pkl` y muestra los cuadros, predicciones y figuras de efectos marginales en el cuaderno.
-4. Antes de ejecutar la última celda de conclusiones, completar el cálculo de los intervalos de los AME y el diagnóstico de pendientes proporcionales, o sustituir dicha celda por una discusión que no dependa de objetos inexistentes.
+En este repositorio, en la carpeta `código/` se encontrarán dos archivos .ipynb, los cuales son:
 
-
-1. `código/01_Preparacion_bases_Cablebus.ipynb` — Integramos las bases del DENUE y del STE para identificar los establecimientos comerciales de Iztapalapa y calcular su distancia a la estación más cercana de la Línea 2 del Cablebús. Construimos los indicadores binarios de las variables nominales y obtenemos una base de 52,990 establecimientos y 37 columnas, lista para la estimación econométrica.
+1. `código/01_Preparacion_bases_Cablebus.ipynb` — En este collab integramos las bases del DENUE y del STE para identificar los establecimientos comerciales de Iztapalapa y calcular su distancia a la estación más cercana de la Línea 2 del Cablebús. Construimos los indicadores binarios de las variables nominales y obtenemos una base de 52,990 establecimientos y 37 columnas, lista para la estimación econométrica.
 
 2. `código/02_Logit_Ordinal_Cablebus.ipynb` — Estimamos mediante máxima verosimilitud un modelo Logit ordinal con 30 regresores y una submuestra de 9,895 establecimientos. Analizamos la significancia estadística de los coeficientes, calculamos las probabilidades por estrato de personal ocupado y obtenemos los efectos marginales para comprender cómo se relaciona la distancia con la escala de los establecimientos comerciales.
+
+Para garantizar la continuidad y reproducibilidad del análisis, es importante ejecutar ambos cuadernos en el orden indicado, ya que la base generada en el primero constituye el insumo principal para la estimación del modelo econométrico en el segundo. Si se trabaja desde Google Colab, deberán seguirse los siguientes pasos:
+
+a) Subir `denue_inegi_09_.csv` y los cinco componentes de `STE_Cablebus_estaciones` al directorio de trabajo del archivo `01_Preparacion_bases_Cablebus.ipynb`. 
+b) Ejecutar `01_Preparacion_bases_Cablebus.ipynb` con el objetivo de generar el archivo `base_Ordinal_Logit.csv`, mismo que se encuentra en la carpeta `datos/`.
+c) Subir `base_Ordinal_Logit.csv` al entorno del segundo cuaderno llamado `02_Logit_Ordinal_Cablebus.ipynb` y ejecutarlo.
+
+
 
 **Semilla aleatoria:** 42. **Tiempo de ejecución:** no se registró un tiempo total verificable; depende del equipo y de la optimización. El ajuste guardado requirió 256 iteraciones.
 
