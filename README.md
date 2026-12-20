@@ -93,3 +93,569 @@ adjunta**.
 ## Referencias
 
 > [Sólo las que se consultaron de verdad. Cada una verificada contra la fuente.]
+
+
+
+##########################################################
+# Proximidad al Cablebús y tamaño de los establecimientos comerciales en Iztapalapa: un análisis mediante Logit ordinal
+
+**Econometría I — Facultad de Ciencias, UNAM · Semestre 2027-I**
+
+**Equipo:** Méndez González Romina Estephania
+
+---
+
+## Pregunta empírica
+
+> ¿En qué medida la proximidad a las estaciones de la Línea 2 del Cablebús se relaciona con la probabilidad de que los establecimientos comerciales pertenezcan a estratos superiores de personal ocupado en Iztapalapa, considerando su actividad económica, infraestructura y entorno comercial?
+
+Nos interesa conocer si la cercanía al transporte masivo distingue a los establecimientos de mayor tamaño de los pequeños comercios, una vez consideradas otras características del negocio y de su ubicación. A diferencia de un análisis que se limite a contar locales alrededor de las estaciones, estudiamos la distribución del personal ocupado entre los establecimientos ya registrados.
+
+La motivación económica es que una mejor accesibilidad puede ampliar el mercado potencial de un negocio y facilitar los desplazamientos de sus trabajadores. Sin embargo, no todos los establecimientos necesitan la misma infraestructura ni responden de igual manera a la demanda local. Los comercios grandes también podrían localizarse en espacios más amplios o sobre vialidades importantes, lejos de una estación. Ganning y Miller (2020) estudian la importancia del contexto urbano para el empleo comercial en zonas con transporte masivo; su trabajo ayuda a entender por qué la cercanía, por sí sola, no garantiza el mismo resultado en todas las zonas.
+
+## Datos
+
+| Aspecto | Descripción |
+|---|---|
+| Fuente de establecimientos | INEGI, [Directorio Estadístico Nacional de Unidades Económicas (DENUE)](https://www.inegi.org.mx/app/mapa/denue/default.aspx). |
+| Fuente de estaciones | SEMOVI, [Ubicación de líneas y estaciones/paradas del STE](https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos). |
+| Archivos de origen | `denue_inegi_09_.csv` y `STE_Cablebus_estaciones.shp`, con sus archivos complementarios `.shx`, `.dbf`, `.prj` y `.cpg`. |
+| Unidad de observación | Un establecimiento comercial registrado en el DENUE, ubicado en Iztapalapa, Ciudad de México. |
+| Universo de estudio | Comercio al por menor (SCIAN 46) y preparación de alimentos y bebidas (SCIAN 722). |
+| Número de observaciones | 52,990 establecimientos en la base preparada; 9,895 en la submuestra del modelo. |
+| Periodo | Un único corte transversal. La edición exacta del DENUE y la fecha de descarga de la cartografía deben corroborarse en los archivos originales; no se construye una serie temporal. |
+| Base derivada | `base_Ordinal_Logit.csv` (52,990 filas y 37 columnas). |
+
+### Variables de interés
+
+| Variable | Significado | Tipo / unidades |
+|---|---|---|
+| `per_ocu` | Estrato de personal ocupado: desde 0–5 hasta 251 o más personas. | Categórica ordinal, siete niveles. |
+| `dist_estacion_km` | Menor distancia en línea recta entre el establecimiento y alguna estación de la Línea 2. | Continua, kilómetros. |
+| `scian_*` | Subsector de actividad económica (461–469 y 722). | 10 indicadores binarios (0/1). |
+| `fijo`, `semifijo` | Modalidad de la unidad económica. | 2 indicadores binarios (0/1). |
+| `entorno_*` | Sin registro, mercado público, central de abasto, plaza comercial, tianguis u otro entorno registrado. | 6 indicadores binarios (0/1). |
+| `vialidad_*` | Tipo de vía donde se ubica el establecimiento, incluyendo otras vialidades agrupadas. | 9 indicadores binarios (0/1). |
+| `estacion_*` | Identidad de la estación de la Línea 2 más cercana. | 7 indicadores binarios (0/1). |
+| `ageb_id` | Clave geográfica de la AGEB; se conserva para futuros análisis espaciales. | Identificador; no es regresor. |
+
+En el primer cuaderno filtramos por las claves geográficas de Iztapalapa y por actividad económica, homologamos etiquetas y proyectamos los puntos del DENUE y del STE a un sistema azimutal equidistante local en metros. Calculamos las distancias a las siete estaciones y conservamos la menor, expresada en kilómetros. No recortamos los establecimientos a un radio de 500 m ni de 3.5 km; la distancia observada va de 0.013 a 8.441 km (media: 2.887 km).
+
+De los 52,990 comercios, 39,929 (75.35 %) no tienen entorno comercial registrado. Los conservamos como una categoría propia, pues eliminarlos supondría perder buena parte de la información. Los entornos registrados de baja frecuencia se agrupan en «otro», no en «sin registro». No interpretamos la falta de registro como prueba de que no exista un entorno comercial.
+
+La base original contiene 50,110 establecimientos en el primer estrato (94.57 %). Para seguir el ejercicio de muestreo de la práctica de clase y reducir su predominio durante el ajuste, seleccionamos al azar el 14 % de dicho estrato, sin reemplazo, y mantenemos todos los demás. Así, el modelo utiliza 7,015 establecimientos de hasta cinco personas y 2,880 de estratos superiores. Esta decisión reduce el costo computacional, pero **modifica la composición de la muestra**: los comercios de seis o más personas pasan de representar el 5.43 % al 29.11 %. Por ello, las probabilidades estimadas corresponden a la submuestra y no deben extrapolarse directamente a todos los establecimientos de Iztapalapa.
+
+## Modelo y estimador
+
+Usamos un **Logit ordinal** porque conocemos el orden de los intervalos de personal ocupado, pero no el número exacto de personas que trabajan en cada establecimiento. Asignar un valor de empleados a cada rango, especialmente al último intervalo abierto, introduciría supuestos innecesarios.
+
+Sea $Y_i\in\{1,\ldots,7\}$ el estrato del establecimiento $i$, desde el menor hasta el mayor. A partir de la formulación de respuesta ordinal de McCullagh (1980), especificamos:
+
+$$
+\begin{aligned}
+Y_i^* &= X_i'\beta+\varepsilon_i, \qquad \varepsilon_i\sim\text{Logística}(0,1),\\
+X_i'\beta &= \beta_d d_i + A_i'\beta_A + U_i'\beta_U
+             + C_i'\beta_C + V_i'\beta_V + E_i'\beta_E,\\
+P(Y_i\le j\mid X_i)&=\Lambda(\kappa_j-X_i'\beta),
+\qquad j=1,\ldots,6,\\
+P(Y_i=j\mid X_i)&=\Lambda(\kappa_j-X_i'\beta)
+                  -\Lambda(\kappa_{j-1}-X_i'\beta).
+\end{aligned}
+$$
+
+Aquí $d_i$ es la distancia; $A_i$, $U_i$, $C_i$, $V_i$ y $E_i$ son los grupos de actividad, modalidad de unidad, entorno, vialidad y estación, respectivamente. $\Lambda(z)=1/(1+e^{-z})$ y los umbrales satisfacen $-\infty=\kappa_0<\kappa_1<\cdots<\kappa_6<\kappa_7=+\infty$.
+
+Estimamos los parámetros por máxima verosimilitud mediante `OrderedModel(..., distr='logit')` de Statsmodels y el algoritmo BFGS. De los 35 regresores originales omitimos, exclusivamente de la matriz de estimación, una categoría por grupo: SCIAN 461, fijo, sin registro, calle y Constitución de 1917. Así evitamos la colinealidad y la constante implícita; no desaparece ningún establecimiento. El modelo incluye 30 coeficientes y seis umbrales, sin intercepto separado.
+
+La ejecución guardada utiliza errores estándar convencionales basados en la curvatura de la verosimilitud, **sin agrupamiento espacial**. Dado que negocios cercanos pueden compartir condiciones económicas no observadas, proponemos contrastar la inferencia agrupando por AGEB en una extensión. En este ajuste, los intervalos y valores p son nominales y dependen de los supuestos del modelo.
+
+Para la distancia reportamos principalmente el efecto marginal promedio (AME), porque resume las pendientes de las probabilidades para los distintos perfiles de la submuestra. También calculamos el efecto marginal en la media (MEM), como comparación. En los regresores binarios, una derivada no es un cambio discreto 0→1: el contraste apropiado en probabilidades requiere cambiar una categoría por su referencia, manteniendo perfiles válidos.
+
+## Estrategia de identificación
+
+La investigación es **descriptiva y asociativa**, no causal. Comparamos establecimientos con características observadas semejantes y distintas distancias, controlando incluso por la estación más cercana. En términos estadísticos, el coeficiente de la distancia mide una asociación condicional dentro de esta especificación.
+
+No podemos asegurar que la localización de las estaciones o de los comercios sea exógena. La densidad poblacional, el flujo peatonal, el precio y la superficie del local, el ingreso de los habitantes o el acceso a otros medios de transporte pueden relacionarse tanto con la distancia como con el tamaño del establecimiento. Además, la distancia en línea recta no equivale a la accesibilidad real a pie. El modelo supone una pendiente común para los seis umbrales y una relación lineal de la distancia con el índice latente; la prueba de paralelismo no se completó en el cuaderno adjunto.
+
+En consecuencia, no medimos la creación de empleos por la inauguración del Cablebús, el cambio en la formalidad laboral ni el desplazamiento comercial. El personal ocupado es una medida ordinal de escala, no un indicador de formalidad.
+
+## Resultados principales
+
+El ajuste guardado terminó satisfactoriamente después de 256 iteraciones. La log-verosimilitud es −7,030.4, el AIC es aproximadamente 14,130 y el BIC 14,390. Estos criterios ayudan a comparar especificaciones ajustadas sobre las mismas observaciones; no certifican por sí solos la calidad predictiva.
+
+Las siguientes afirmaciones corresponden a los resultados de la submuestra rebalanceada, con intervalos de confianza nominales del 95 %:
+
+1. **Distancia:** el coeficiente de la distancia es positivo ($\widehat\beta_d=0.0961$; IC: [0.062, 0.130]; $p<0.001$). Manteniendo los demás regresores constantes, cada kilómetro adicional de distancia se asocia con una razón de *odds* de 1.101 para pertenecer a un estrato superior a un umbral dado (IC: [1.064, 1.139]). Es decir, las *odds* son aproximadamente 10.1 % mayores al estar un kilómetro más lejos; un kilómetro de mayor proximidad corresponde a unas *odds* 9.2 % menores. No equivale a un cambio del 10.1 % en la probabilidad.
+2. **Entorno:** frente a la referencia «sin registro», un establecimiento en una plaza comercial presenta *odds* de ubicarse en un estrato superior aproximadamente 3.79 veces mayores (IC: [3.02, 4.77]). La central de abasto presenta una asociación de magnitud semejante, 3.76 (IC: [3.20, 4.42]). El entorno que alberga al negocio parece importar para distinguir escalas de operación.
+3. **Modalidad:** frente a los negocios fijos, los semifijos presentan una razón de *odds* de 0.237 (IC: [0.181, 0.312]), equivalente a unas *odds* 76.3 % menores de superar un umbral. Esto no significa que la modalidad cause un menor tamaño; puede reflejar distintos requerimientos de espacio y operación.
+
+En probabilidades, el AME de la distancia para pertenecer a un estrato de seis o más personas es **+1.397 puntos porcentuales por kilómetro adicional** (MEM: +1.632 puntos porcentuales por kilómetro). Una mayor cercanía tiene la dirección contraria. No reportamos un intervalo para el AME porque no está calculado en la ejecución disponible. Tampoco interpretamos este resultado como una predicción calibrada para el universo original.
+
+El hallazgo central no coincide con una expectativa simple de que los negocios mayores siempre se encuentren más cerca del Cablebús. Puede haber una composición comercial distinta alrededor de las estaciones y de las vialidades de mayor capacidad. Es una posibilidad que merecería investigarse con información de demanda, suelo y accesibilidad. Por último, la categoría tianguis tiene solo 32 observaciones en la submuestra y un error estándar de 44.977: su coeficiente es demasiado impreciso para formular una conclusión firme.
+
+## Verificación
+
+Verificamos identidades matemáticas y reconstruimos una predicción por una vía distinta del método `predict`:
+
+- **Codificación:** en el primer cuaderno, las sumas por fila de los indicadores de SCIAN, entorno, vialidad y estación son 1 en los 52,990 registros de cada grupo. Las dos modalidades de unidad económica también suman 52,990 observaciones en sus frecuencias. Esto confirma que no se pierden categorías en esos grupos.
+- **Coordenadas:** la transformación directa e inversa concuerda a una tolerancia de 0.001 m en las comprobaciones guardadas para estaciones y establecimientos. Verifica la coherencia numérica de la transformación; no la precisión de las coordenadas originales ni la distancia por calles.
+- **Probabilidades:** el perfil hipotético del segundo cuaderno (negocio fijo de alimentos, plaza, avenida, estación Xalpa a 0.29 km) genera las probabilidades 0.284294, 0.413303, 0.214844, 0.046520, 0.024181, 0.014085 y 0.002773. Suman exactamente 1.000000 a la precisión impresa.
+- **Reconstrucción independiente:** a partir de los coeficientes y parámetros de umbral impresos en el resumen, recuperamos el índice del perfil ($X'\widehat\beta\approx3.284969$), reconstruimos los seis cortes y aplicamos las diferencias de la función logística. La máxima diferencia absoluta frente a las siete probabilidades guardadas fue $1.863\times10^{-5}$, inferior a $10^{-4}$. Los parámetros publicados solo tienen cuatro decimales. Esta comprobación se efectuó para la preparación de este README, sin volver a estimar el modelo.
+- **AME:** las siete derivadas impresas de la distancia suman 0.000000, como exige la identidad $\sum_j \partial P(Y=j\mid X)/\partial d=0$. Una ganancia de probabilidad en algunos estratos supone una pérdida en otros.
+
+Estas verificaciones revisan coherencia matemática, pero no sustituyen la evaluación predictiva fuera de muestra, la prueba de pendientes proporcionales ni la revisión de la incertidumbre espacial. La última celda de conclusiones del segundo cuaderno falla con `NameError: name 'efectos' is not defined`; también hace referencia a `p_lm`, que no se calcula previamente. No presentamos esos diagnósticos como realizados.
+
+## Cómo reproducir
+
+Los notebooks pueden ejecutarse en Google Colab o en un entorno de Python con Jupyter. Desde el repositorio del proyecto, una vez descargado, deben estar disponibles las bases originales. La URL del repositorio no se incluye porque no figura en los archivos adjuntos. Si se trabaja localmente, pueden instalarse las dependencias con:
+
+```bash
+pip install pandas numpy geopandas pyproj matplotlib seaborn scipy statsmodels joblib threadpoolctl ipython
+```
+
+1. Subir `denue_inegi_09_.csv` y los cinco componentes de `STE_Cablebus_estaciones` al directorio de trabajo de Colab. Si no se dispone de ellos, consultar los portales oficiales indicados en Datos y recuperar las mismas ediciones. Una edición distinta puede producir otros resultados.
+2. Ejecutar `01_Preparacion_bases_Cablebus_sin_limite (2).ipynb`. Genera `base_Ordinal_Logit.csv`.
+3. Subir ese CSV al entorno del segundo cuaderno y ejecutar `02_Logit_Ordinal_Cablebus_Optimizado (2).ipynb` hasta la sección 5.4. Conserva el modelo ajustado en `OLM_01_model.pkl` y muestra los cuadros, predicciones y figuras de efectos marginales en el cuaderno.
+4. Antes de ejecutar la última celda de conclusiones, completar el cálculo de los intervalos de los AME y el diagnóstico de pendientes proporcionales, o sustituir dicha celda por una discusión que no dependa de objetos inexistentes.
+
+**Semilla aleatoria:** 42. **Tiempo de ejecución:** no se registró un tiempo total verificable; depende del equipo y de la optimización. El ajuste guardado requirió 256 iteraciones.
+
+La ejecución disponible no exporta automáticamente todos los cuadros y figuras a `resultados/`; permanecen en las salidas del cuaderno. Si se desea una reproducción íntegra, falta registrar las versiones de las dependencias, automatizar dicha exportación y corregir la celda final.
+
+## Declaración del uso de inteligencia artificial
+
+Se empleó ChatGPT para apoyar la revisión del código, la organización y redacción de la documentación, y la interpretación econométrica. Los resultados de la estimación provienen de las salidas guardadas de los cuadernos suministrados; los cálculos adicionales de razones de *odds*, proporciones e identidades se obtuvieron aritméticamente a partir de esos valores. No se generaron observaciones ni resultados de regresión ficticios.
+
+Las referencias externas que se incluyen abajo se contrastaron con las fuentes institucionales, sus fichas públicas o las páginas originales de publicación. Los ejercicios de clase sirvieron de guía metodológica para la estimación ordinal. Queda pendiente completar la lista de verificación de reproducibilidad de la actividad y adjuntarla después de resolver las limitaciones indicadas.
+
+## Contribuciones
+
+| Integrante | Qué hizo |
+|---|---|
+| Romina Estephania Méndez González | Planteamiento de la pregunta, preparación y delimitación de las bases DENUE y STE, construcción de variables, estimación ordinal y análisis de resultados, con el apoyo de IA declarado. |
+
+## Referencias
+
+- Ganning, J., y Miller, M. M. (2020). Transit oriented development and retail: Is variation in success explained by a gap between theory and practice? *Transportation Research Part D: Transport and Environment, 85*, 102357. https://doi.org/10.1016/j.trd.2020.102357
+- INEGI. (s. f.). *Directorio Estadístico Nacional de Unidades Económicas (DENUE)*. https://www.inegi.org.mx/app/mapa/denue/default.aspx
+- McCullagh, P. (1980). Regression models for ordinal data. *Journal of the Royal Statistical Society: Series B, 42*(2), 109–142 (incluida la discusión). https://doi.org/10.1111/j.2517-6161.1980.tb01109.x
+- Secretaría de Movilidad de la Ciudad de México. (s. f.). *Ubicación de líneas y estaciones/paradas del Servicio de Transportes Eléctricos*. Portal de Datos Abiertos. https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos
+- Statsmodels. (s. f.). *OrderedModel*. https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
+- Statsmodels. (s. f.). *OrderedModel.transform_threshold_params*. https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.transform_threshold_params.html
+
+**Material de clase:** práctica `Estimacion_OrdinalLogit` de Econometría I, Facultad de Ciencias, UNAM.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
