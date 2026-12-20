@@ -119,7 +119,7 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 |---|---|
 | Fuente de establecimientos | INEGI, [Directorio Estadístico Nacional de Unidades Económicas (DENUE)](https://www.inegi.org.mx/app/mapa/denue/default.aspx). |
 | Fuente de estaciones | SEMOVI, [Ubicación de líneas y estaciones/paradas del STE](https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos). |
-| Archivos de origen | `denue_inegi_09_.csv` y `STE_Cablebus_estaciones.shp`, con sus archivos complementarios `.shx`, `.dbf`, `.prj` y `.cpg`. |
+| Archivos de origen | 	datos/[`denue_inegi_09_.csv`] y `STE_Cablebus_estaciones.shp`, con sus archivos complementarios `.shx`, `.dbf`, `.prj` y `.cpg`. |
 | Unidad de observación | Un establecimiento comercial registrado en el DENUE, ubicado en Iztapalapa, Ciudad de México. |
 | Universo de estudio | Comercio al por menor (SCIAN 46) y preparación de alimentos y bebidas (SCIAN 722). |
 | Número de observaciones | 52,990 establecimientos en la base preparada; 9,895 en la submuestra del modelo. |
