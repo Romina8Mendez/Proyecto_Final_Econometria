@@ -119,12 +119,11 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 |---|---|
 | Fuente de establecimientos | INEGI, [Directorio Estadístico Nacional de Unidades Económicas (DENUE)](https://www.inegi.org.mx/app/mapa/denue/default.aspx). |
 | Fuente de estaciones | SEMOVI, [Ubicación de líneas y estaciones/paradas del STE](https://www.datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos). |
-| Archivos de origen | 	`datos/[denue_inegi_09_.csv]` y `datos/[STE_Cablebus_estaciones.shp]`, con sus archivos complementarios `datos/[STE_Cablebus_estaciones.shx]`, `datos/[STE_Cablebus_estaciones.dbf]`, `datos/[STE_Cablebus_estaciones.prj]`, `datos/[STE_Cablebus_estaciones.cpg]` |
-| Unidad de observación | Un establecimiento comercial registrado en el DENUE (noviembre, 2026), ubicado en Iztapalapa, Ciudad de México. |
-| Universo de estudio | Comercio al por menor (SCIAN 46) y preparación de alimentos y bebidas (SCIAN 722). |
-| Número de observaciones | 52,990 establecimientos de acuerdo a la base exportada en el archivo `código/[01_Preparacion_bases_Cablebus.ipynb]`; pero 9,895 en la submuestra del modelo de acuerdo a nuestro archivo `código/[02_Logit_Ordinal_Cablebus.ipyn]`. |
-| Periodo | La edición del DENUE corresponde a diciembre de 2026 y la fecha de la cartografía del STE corresponden al año 2026 no se construye una serie temporal. |
-| Base derivada | `base_Ordinal_Logit.csv` (52,990 filas y 37 columnas). |
+| Archivos de origen | 	Para el collab `código/[01_Preparacion_bases_Cablebus.ipynb]`, es necesario cargar `datos/[denue_inegi_09_.csv]` y `datos/[STE_Cablebus_estaciones.shp]`, con sus archivos complementarios `datos/[STE_Cablebus_estaciones.shx]`, `datos/[STE_Cablebus_estaciones.dbf]`, `datos/[STE_Cablebus_estaciones.prj]`, `datos/[STE_Cablebus_estaciones.cpg]` . Mientras que para el collab `código/[02_Logit_Ordinal_Cablebus.ipyn]`, se requiere cargar el archivo `datos/base_Ordinal_Logit.csv`. |
+| Unidad de observación | Un establecimiento comercial registrado en el DENUE (noviembre, 2026), ubicado en Iztapalapa, Ciudad de México, dedicado al comercio al por menor (SCIAN 46) o a la preparación de alimentos y bebidas (SCIAN 722). |
+| Número de observaciones | 52,990 establecimientos de acuerdo a la base exportada `datos/base_Ordinal_Logit.csv` en el archivo `código/[01_Preparacion_bases_Cablebus.ipynb]`; pero 9,895 en la submuestra del modelo de acuerdo a nuestro archivo `código/[02_Logit_Ordinal_Cablebus.ipyn]`. |
+| Periodo | La edición del DENUE corresponde a diciembre de 2026 y la fecha de la cartografía del STE corresponden al año 2026.|
+
 
 ### Variables de interés
 
