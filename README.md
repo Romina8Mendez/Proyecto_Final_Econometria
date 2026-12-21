@@ -73,15 +73,16 @@ $$P(Y_i=j\mid X_i)=
 
 Donde los parámetros kappa representan los umbrales que separan los siete estratos de personal ocupado y Lambda corresponde a la función de distribución logística:
 
+Adicionalmente, nuestro trabajo presentó las siguientes características:
 $$
 \Lambda(z)=\frac{1}{1+e^{-z}}
 $$
-| Característica | Resultado | Descripción |
+| Característica | Descripción |
 |---|---|---|
-| **Máxima verosimilitud** | Estimamos 30 coeficientes y 6 umbrales mediante el algoritmo BFGS, el cual convergió después de 256 iteraciones. | A diferencia de MCO, este estimador respeta la naturaleza ordinal de la variable dependiente, permitiendo obtener probabilidades para cada estrato de personal ocupado. La convergencia numérica, sin embargo, no garantiza una correcta especificación del modelo. |
-| **Errores estándar** | Utilizamos errores estándar convencionales, sin agrupamiento geográfico. | Los establecimientos cercanos pueden compartir condiciones económicas no observadas, por lo que la dependencia espacial podría afectar la significancia estadística de los coeficientes. Una posible extensión consiste en agrupar los errores por AGEB. |
-| **Efectos marginales en la media (MEM)** | Evaluamos las derivadas en la media de los regresores. | La probabilidad de pertenecer a un estrato de seis o más personas presenta una pendiente de +1.632 puntos porcentuales por kilómetro adicional. Sin embargo, el perfil promedio no necesariamente representa un establecimiento real. |
-| **Efectos marginales promedio (AME)** | Calculamos las derivadas individuales y posteriormente las promediamos. | La probabilidad de pertenecer a un estrato de seis o más personas presenta una pendiente promedio de +1.397 puntos porcentuales por kilómetro adicional. Priorizamos esta medida porque considera la heterogeneidad de los establecimientos de nuestra submuestra. |
+| **Máxima verosimilitud** | Estimamos 30 coeficientes y 6 umbrales mediante el algoritmo BFGS, el cual convergió después de 256 iteraciones. | 
+| **Errores estándar** | Utilizamos errores estándar convencionales, sin agrupamiento geográfico. | L
+| **Efectos marginales en la media (MEM)** | Evaluamos las derivadas en la media de los regresores. | 
+| **Efectos marginales promedio (AME)** | Calculamos las derivadas individuales y posteriormente las promediamos. |
 
 
 
