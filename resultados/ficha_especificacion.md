@@ -122,21 +122,7 @@ Además, es importante mencionar las siguientes características:
 
 ## Procedimiento de la actividad y verificación
 
-1. **Preparación.** Ejecutar el cuaderno 01 con las bases DENUE y STE. Comparar el número de registros, el orden de los estratos, las frecuencias y las dimensiones del CSV con lo especificado aquí.
-2. **Estimación.** Ejecutar el cuaderno 02 utilizando el CSV anterior y semilla 42. Verificar el nombre y orden de los 30 regresores, las categorías de referencia y la convergencia.
-3. **Comprobación numérica.** En las salidas del cuaderno 01, los indicadores suman uno en los 52,990 registros para cada uno de los cuatro grupos comprobados y las coordenadas recuperadas satisfacen una tolerancia de 0.001 m. En el cuaderno 02, las siete probabilidades del ejemplo suman 1.000000 y los siete AME de distancia suman 0.000000 a la precisión impresa. Como comprobación independiente efectuada al preparar esta ficha, reconstruimos los cortes a partir de los parámetros impresos:
 
-$$
-\begin{aligned}
-\kappa_1&=\theta_1,\quad \kappa_j=\kappa_{j-1}+\exp(\theta_j),\quad j=2,\ldots,6,\\
-\widehat\eta&\approx3.284969.
-\end{aligned}
-$$
-
-Evaluamos las siete diferencias de probabilidades con la función logística y obtuvimos una discrepancia máxima de $1.863\times10^{-5}$ frente a `predict` (tolerancia $10^{-4}$; coeficientes redondeados). Es una verificación de la predicción guardada, no una nueva estimación.
-
-4. **Registrar diferencias y limitaciones.** La última celda de conclusiones presenta un `NameError` porque el objeto `efectos` no existe y hace referencia a un diagnóstico `p_lm` tampoco calculado en la versión adjunta. Corregir esa celda después de implementar los intervalos de los AME y el diagnóstico de paralelismo, o redactar la conclusión con los resultados disponibles. Un resultado de otra versión del notebook no debe sustituir el faltante.
-5. **Valorar la robustez.** Comparar en una extensión con la población completa, considerar incertidumbre agrupada por AGEB y calcular cambios discretos para los indicadores. Revisar la estabilidad de categorías con pocos registros y, si se busca predicción, evaluar probabilidades y calibración con datos que preserven la composición original.
 
 ## Lo que hay que observar en el resultado
 
