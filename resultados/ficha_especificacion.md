@@ -169,8 +169,7 @@ eficiencia del código, manteniendo la metodología econométrica.
   establecimiento con características específicas.
 - **Reponderación:** incorporó un ajuste adicional de las
   probabilidades para compensar el submuestreo.
-- **Significancia estadística:** estableció explícitamente un
-  nivel de significancia del 5 %.
+
 
 ### 4.4. Errores que cambian un número
 
