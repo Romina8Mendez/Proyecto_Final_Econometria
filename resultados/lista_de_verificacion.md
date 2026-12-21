@@ -9,21 +9,21 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 1. El cuaderno corre
 
-- [ ] **Reiniciar el kernel y ejecutar todo de principio a fin.** Un cuaderno que
+- [x] **Reiniciar el kernel y ejecutar todo de principio a fin.** Un cuaderno que
       depende del orden en que se ejecutaron las celdas no es reproducible, aunque en
       pantalla se vea bien. En Jupyter: *Kernel → Restart & Run All*.
-- [ ] Ninguna celda depende de una variable que se definió y luego se borró de una
+- [x] Ninguna celda depende de una variable que se definió y luego se borró de una
       celda que ya no existe.
-- [ ] Las rutas de datos son **relativas** (`../Clase_04_DatosPanel/wage_panel.csv`),
+- [+] Las rutas de datos son **relativas** (`../Clase_04_DatosPanel/wage_panel.csv`),
       nunca absolutas (`/Users/mi-nombre/Escritorio/...`).
-- [ ] Los datos que el cuaderno necesita están en el repositorio, o el cuaderno los
+- [x] Los datos que el cuaderno necesita están en el repositorio, o el cuaderno los
       descarga con código.
 
 ## 2. El ambiente está declarado
 
-- [ ] `requirements.txt` incluye las bibliotecas usadas, con versión.
-- [ ] La versión de Python está anotada.
-- [ ] Si hay aleatoriedad, la **semilla está fija y declarada en el texto**, no sólo en
+- [x] `requirements.txt` incluye las bibliotecas usadas, con versión.
+- [x] La versión de Python está anotada.
+- [x] Si hay aleatoriedad, la **semilla está fija y declarada en el texto**, no sólo en
       el código. Usar `np.random.default_rng(semilla)`, no `np.random.seed()`
       (ver `Semilla_Y_Reproducibilidad.ipynb`).
 
@@ -31,20 +31,20 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 - [ ] `N` reportado coincide con el `N` que el modelo usó de verdad. `statsmodels`
       elimina faltantes **sin avisar** (BUG 02).
-- [ ] Los faltantes están contados y reportados, no descartados en silencio.
-- [ ] Las variables categóricas están codificadas **explícitamente**, nombrando la
+- [x] Los faltantes están contados y reportados, no descartados en silencio.
+- [x] Las variables categóricas están codificadas **explícitamente**, nombrando la
       categoría que vale 1. Nunca con `pd.factorize`, `cat.codes` ni `LabelEncoder`
       sobre una variable cuyo signo se va a interpretar (BUG 03).
 - [ ] Al comparar dos modelos, ambos se estimaron sobre **la misma muestra**.
 
 ## 4. El estimador es el que se quería
 
-- [ ] Ninguna variable dummy está incluida junto con todas sus categorías y la
+- [x] Ninguna variable dummy está incluida junto con todas sus categorías y la
       constante. Revisar el **número de condición** de la matriz de regresores: si es
       del orden de 10¹⁶, hay colinealidad perfecta (BUG 01).
-- [ ] Los errores estándar están al **nivel de agrupamiento** correcto, que es el
+- [x] Los errores estándar están al **nivel de agrupamiento** correcto, que es el
       nivel al que se asignó el tratamiento o al que se repite la observación.
-- [ ] Los efectos marginales de un modelo no lineal están **promediados (AME)** si es
+- [x] Los efectos marginales de un modelo no lineal están **promediados (AME)** si es
       eso lo que se reporta, y el texto dice cuál de los dos es (CASO 2).
 - [ ] Los coeficientes de un modelo con dependiente en logaritmos se interpretan con
       `exp(b) − 1` cuando el regresor es discreto (CASO 4).
@@ -72,22 +72,22 @@ Al menos **una** de éstas, y decir en el texto cuál se hizo:
 
 - [ ] **Antes de estimar** se anotó qué signo espera la teoría para cada coeficiente
       de interés. Los signos estimados se comparan contra esa lista.
-- [ ] Las magnitudes son plausibles en las unidades de los datos. Una elasticidad de
+- [x] Las magnitudes son plausibles en las unidades de los datos. Una elasticidad de
       47 o una probabilidad de 1.3 son señales de error, no hallazgos.
-- [ ] Si un resultado contradice la literatura, el trabajo lo dice explícitamente y
+- [x] Si un resultado contradice la literatura, el trabajo lo dice explícitamente y
       ofrece una explicación, en lugar de presentarlo sin comentario.
 
 ## 7. El uso de IA está documentado
 
-- [ ] El trabajo declara **en qué se usó** un asistente de IA: escribir código,
+- [x] El trabajo declara **en qué se usó** un asistente de IA: escribir código,
       depurar, redactar, buscar referencias.
-- [ ] **Toda cita bibliográfica fue verificada contra la fuente real.** Los modelos
+- [x] **Toda cita bibliográfica fue verificada contra la fuente real.** Los modelos
       generativos producen referencias inexistentes con formato impecable: autores
       reales, revista real, título verosímil, año plausible, y el artículo no existe.
       Hay que abrir cada una.
-- [ ] Ningún resultado numérico proviene de un modelo generativo. Los números salen de
+- [x] Ningún resultado numérico proviene de un modelo generativo. Los números salen de
       correr código sobre datos.
-- [ ] El alumno **puede explicar cada línea** del código que entrega. Si no puede
+- [x] El alumno **puede explicar cada línea** del código que entrega. Si no puede
       explicarla, no la entrega.
 
 ---
@@ -97,10 +97,6 @@ Al menos **una** de éstas, y decir en el texto cuál se hizo:
 La pregunta de verificación no es **«¿corrió?»** sino **«¿tiene la propiedad que
 debía tener?»**.
 
-Las cuatro actividades de `02_Depurar` corren sin un solo mensaje de error y las
-cuatro entregan números equivocados. Los cuatro casos de
-`04_Verificar_resultados/Errores_Que_No_Fallan.ipynb` son código correcto, con el error
-en lo que se reporta. Ninguno de los ocho lo señala una herramienta.
 
 **La responsabilidad del resultado es de quien lo firma.** Un asistente de IA es un
 buen programador y no es economista: no sabe qué signo espera la teoría, ni a qué
