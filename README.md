@@ -103,8 +103,8 @@ El ajuste guardado terminó satisfactoriamente después de 256 iteraciones. La l
 Las siguientes afirmaciones corresponden a los resultados de la submuestra rebalanceada, con intervalos de confianza nominales del 95 %:
 
 1. **Distancia:** el coeficiente de la distancia es positivo ($\widehat\beta_d=0.0961$; IC: [0.062, 0.130]; $p<0.001$). Manteniendo los demás regresores constantes, cada kilómetro adicional de distancia se asocia con una razón de *odds* de 1.101 para pertenecer a un estrato superior a un umbral dado (IC: [1.064, 1.139]). Es decir, las *odds* son aproximadamente 10.1 % mayores al estar un kilómetro más lejos; un kilómetro de mayor proximidad corresponde a unas *odds* 9.2 % menores. No equivale a un cambio del 10.1 % en la probabilidad.
-2. **Entorno:** frente a la referencia «sin registro», un establecimiento en una plaza comercial presenta *odds* de ubicarse en un estrato superior aproximadamente 3.79 veces mayores (IC: [3.02, 4.77]). La central de abasto presenta una asociación de magnitud semejante, 3.76 (IC: [3.20, 4.42]). El entorno que alberga al negocio parece importar para distinguir escalas de operación.
-3. **Modalidad:** frente a los negocios fijos, los semifijos presentan una razón de *odds* de 0.237 (IC: [0.181, 0.312]), equivalente a unas *odds* 76.3 % menores de superar un umbral. Esto no significa que la modalidad cause un menor tamaño; puede reflejar distintos requerimientos de espacio y operación.
+2. **Entorno:** frente a la referencia «sin registro», un establecimiento en una plaza comercial presenta *odds* de ubicarse en un estrato superior aproximadamente 3.79 veces mayores (IC: [3.017, 4.767]). La central de abasto presenta una asociación de magnitud semejante, 3.76 (IC: [3.204, 4.421]). El entorno que alberga al negocio parece importar para distinguir escalas de operación.
+3. **Modalidad:** frente a los negocios fijos, los semifijos presentan una razón de *odds* de 0.237 (IC: [0.180, 0.311]), equivalente a unas *odds* 76.3 % menores de superar un umbral. Esto no significa que la modalidad cause un menor tamaño; puede reflejar distintos requerimientos de espacio y operación.
 
 En probabilidades, el AME de la distancia para pertenecer a un estrato de seis o más personas es **+1.397 puntos porcentuales por kilómetro adicional** (MEM: +1.632 puntos porcentuales por kilómetro).
 
@@ -117,7 +117,6 @@ Verificamos identidades matemáticas y reconstruimos una predicción por una ví
 - **Codificación:** en el primer cuaderno, las sumas por fila de los indicadores de SCIAN, entorno, vialidad y estación son 1 en los 52,990 registros de cada grupo. Las dos modalidades de unidad económica también suman 52,990 observaciones en sus frecuencias. Esto confirma que no se pierden categorías en esos grupos.
 - **Coordenadas:** la transformación directa e inversa concuerda a una tolerancia de 0.001 m en las comprobaciones guardadas para estaciones y establecimientos. Verifica la coherencia numérica de la transformación; no la precisión de las coordenadas originales ni la distancia por calles.
 - **Probabilidades:** el perfil hipotético del segundo cuaderno (negocio fijo de alimentos, plaza, avenida, estación Xalpa a 0.29 km) genera las probabilidades 0.284294, 0.413303, 0.214844, 0.046520, 0.024181, 0.014085 y 0.002773. Suman exactamente 1.000000 a la precisión impresa.
-- **Reconstrucción independiente:** a partir de los coeficientes y parámetros de umbral impresos en el resumen, recuperamos el índice del perfil ($X'\widehat\beta\approx3.284969$), reconstruimos los seis cortes y aplicamos las diferencias de la función logística. La máxima diferencia absoluta frente a las siete probabilidades guardadas fue $1.863\times10^{-5}$, inferior a $10^{-4}$. Los parámetros publicados solo tienen cuatro decimales. Esta comprobación se efectuó para la preparación de este README, sin volver a estimar el modelo.
 - **AME:** las siete derivadas impresas de la distancia suman 0.000000, como exige la identidad $\sum_j \partial P(Y=j\mid X)/\partial d=0$. Una ganancia de probabilidad en algunos estratos supone una pérdida en otros.
 
 
@@ -168,7 +167,7 @@ En este repositorio, en la carpeta `código/` se encontrarán dos archivos .ipyn
 
 
 
-**Semilla aleatoria:** 42. **Tiempo de ejecución:** 18.28 s
+**Semilla aleatoria:** 42. **Tiempo de ejecución:** 48.49 s
 
 
 ## Declaración del uso de inteligencia artificial
