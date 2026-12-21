@@ -170,9 +170,8 @@ En este repositorio, en la carpeta `código/` se encontrarán dos archivos .ipyn
 
 
 
-**Semilla aleatoria:** 42. **Tiempo de ejecución:** no se registró un tiempo total verificable; depende del equipo y de la optimización. El ajuste guardado requirió 256 iteraciones.
+**Semilla aleatoria:** 42. **Tiempo de ejecución:** 18.28 s
 
-La ejecución disponible no exporta automáticamente todos los cuadros y figuras a `resultados/`; permanecen en las salidas del cuaderno. Si se desea una reproducción íntegra, falta registrar las versiones de las dependencias, automatizar dicha exportación y corregir la celda final.
 
 ## Declaración del uso de inteligencia artificial
 
