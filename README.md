@@ -11,8 +11,6 @@
 
 > ¿En qué medida la proximidad a las estaciones de la Línea 2 del Cablebús se relaciona con la probabilidad de que los establecimientos comerciales pertenezcan a estratos superiores de personal ocupado en Iztapalapa, considerando su actividad económica, infraestructura y entorno comercial?
 
-Nos interesa conocer si la cercanía al transporte masivo distingue a los establecimientos de mayor tamaño de los pequeños comercios, una vez consideradas otras características del negocio y de su ubicación. A diferencia de un análisis que se limite a contar locales alrededor de las estaciones, estudiamos la distribución del personal ocupado entre los establecimientos ya registrados.
-
 La motivación económica es que una mejor accesibilidad puede ampliar el mercado potencial de un negocio y facilitar los desplazamientos de sus trabajadores. Sin embargo, no todos los establecimientos necesitan la misma infraestructura ni responden de igual manera a la demanda local. Los comercios grandes también podrían localizarse en espacios más amplios o sobre vialidades importantes, lejos de una estación. Ganning y Miller (2020) estudian la importancia del contexto urbano para el empleo comercial en zonas con transporte masivo; su trabajo ayuda a entender por qué la cercanía, por sí sola, no garantiza el mismo resultado en todas las zonas.
 
 ## Datos
