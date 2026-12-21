@@ -38,6 +38,24 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 | `estacion_*` | Identidad de la estación de la Línea 2 más cercana. | 7 indicadores binarios (0/1). |
 | `ageb_id` | Clave geográfica de la AGEB; se conserva para futuros análisis espaciales. | Identificador; no es regresor. |
 
+Adicionalmente, de acuerdo con el Sistema de Clasificación Industrial de América del Norte (SCIAN), seleccionando los sectores y subsectores seleccionados se describen a continuación:
+**Sector 46: Comercio al por menor**
+
+- **SCIAN 461:** Comercio al por menor de abarrotes, alimentos, bebidas, hielo y tabaco.
+- **SCIAN 462:** Comercio al por menor en tiendas de autoservicio y departamentales.
+- **SCIAN 463:** Comercio al por menor de productos textiles, bisutería, accesorios de vestir y calzado.
+- **SCIAN 464:** Comercio al por menor de artículos para el cuidado de la salud.
+- **SCIAN 465:** Comercio al por menor de artículos de papelería, para el esparcimiento y otros artículos de uso personal.
+- **SCIAN 466:** Comercio al por menor de enseres domésticos, computadoras, artículos para la decoración de interiores y artículos usados.
+- **SCIAN 467:** Comercio al por menor de artículos de ferretería, tlapalería y vidrios.
+- **SCIAN 468:** Comercio al por menor de vehículos de motor, refacciones, combustibles y lubricantes.
+- **SCIAN 469:** Intermediación de comercio al por menor, y comercio al por menor a través de catálogos impresos, televisión y similares.
+
+**Sector 72: Servicios de alojamiento temporal y de preparación de alimentos y bebidas**
+
+- **SCIAN 722:** Servicios de preparación de alimentos y bebidas.
+
+
 
 ## Modelo y estimador
 
