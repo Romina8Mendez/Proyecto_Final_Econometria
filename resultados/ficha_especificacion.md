@@ -15,9 +15,6 @@
 > ¿En qué medida la proximidad a las estaciones de la Línea 2 del Cablebús se relaciona con la probabilidad de que los establecimientos comerciales pertenezcan a estratos superiores de personal ocupado en Iztapalapa, considerando su actividad económica, infraestructura y entorno comercial?
  
 
-La hipótesis económica inicial es que la cercanía al transporte podría favorecer establecimientos de mayor escala, al facilitar el acceso de clientes y trabajadores. En ese caso, al medir la distancia —y no la proximidad— esperaríamos un coeficiente negativo. No obstante, es posible que cerca de las estaciones predominen pequeños negocios orientados al consumo cotidiano y que los comercios de mayor tamaño requieran ubicaciones con más espacio o facilidades logísticas. 
-
-
 
 ## 2. Datos
 
