@@ -141,37 +141,57 @@ La motivación económica es que una mejor accesibilidad puede ampliar el mercad
 
 ## Modelo y estimador
 
-Usamos un **Logit ordinal** porque conocemos el orden de los intervalos de personal ocupado, pero no el número exacto de personas que trabajan en cada establecimiento. Asignar un valor de empleados a cada rango, especialmente al último intervalo abierto, introduciría supuestos innecesarios.
+Dado que nuestra variable de interés, `per_ocu`, presenta siete categorías con un orden natural, pero no conocemos el número exacto de personas ocupadas en cada establecimiento, recurrimos a un **modelo Logit ordinal**. Este modelo nos permite estimar la probabilidad de pertenecer a cada estrato sin asumir que la diferencia entre dos categorías consecutivas es constante.
 
-Sea $Y_i\in\{1,\ldots,7\}$ el estrato del establecimiento $i$, desde el menor hasta el mayor. A partir de la formulación de respuesta ordinal de McCullagh (1980), especificamos:
+Partimos de una variable latente que representa la propensión del establecimiento a pertenecer a un estrato superior de personal ocupado:
 
 $$
 \begin{aligned}
-Y_i^* &= X_i'\beta+\varepsilon_i, \qquad \varepsilon_i\sim\text{Logística}(0,1),\\
-X_i'\beta &= \beta_d d_i + A_i'\beta_A + U_i'\beta_U
-             + C_i'\beta_C + V_i'\beta_V + E_i'\beta_E,\\
-P(Y_i\le j\mid X_i)&=\Lambda(\kappa_j-X_i'\beta),
-\qquad j=1,\ldots,6,\\
-P(Y_i=j\mid X_i)&=\Lambda(\kappa_j-X_i'\beta)
-                  -\Lambda(\kappa_{j-1}-X_i'\beta).
+Y_i^* &= X_i'\beta+\varepsilon_i\\
+&=\beta_d d_i+A_i'\beta_A+U_i'\beta_U
++C_i'\beta_C+V_i'\beta_V+E_i'\beta_E+\varepsilon_i
 \end{aligned}
 $$
 
-Aquí $d_i$ es la distancia; $A_i$, $U_i$, $C_i$, $V_i$ y $E_i$ son los grupos de actividad, modalidad de unidad, entorno, vialidad y estación, respectivamente. $\Lambda(z)=1/(1+e^{-z})$ y los umbrales satisfacen $-\infty=\kappa_0<\kappa_1<\cdots<\kappa_6<\kappa_7=+\infty$.
+Donde:
 
-Estimamos los parámetros por máxima verosimilitud mediante `OrderedModel(..., distr='logit')` de Statsmodels y el algoritmo BFGS. De los 35 regresores originales omitimos, exclusivamente de la matriz de estimación, una categoría por grupo: SCIAN 461, fijo, sin registro, calle y Constitución de 1917. Así evitamos la colinealidad y la constante implícita; no desaparece ningún establecimiento. El modelo incluye 30 coeficientes y seis umbrales, sin intercepto separado.
+- $d_i$: distancia a la estación más cercana, en kilómetros.
+- $A_i$: indicadores de actividad económica (SCIAN).
+- $U_i$: modalidad de la unidad económica.
+- $C_i$: indicadores del entorno comercial.
+- $V_i$: indicadores del tipo de vialidad.
+- $E_i$: indicadores de la estación más cercana.
+- El término de error sigue una distribución logística estándar.
 
-La ejecución guardada utiliza errores estándar convencionales basados en la curvatura de la verosimilitud, **sin agrupamiento espacial**. Dado que negocios cercanos pueden compartir condiciones económicas no observadas, proponemos contrastar la inferencia agrupando por AGEB en una extensión. En este ajuste, los intervalos y valores p son nominales y dependen de los supuestos del modelo.
+Aunque la variable latente no es directamente observable, conocemos el estrato al que pertenece cada establecimiento. De esta manera, estimamos la probabilidad de pertenecer a la categoría j mediante:
 
-Para la distancia reportamos principalmente el efecto marginal promedio (AME), porque resume las pendientes de las probabilidades para los distintos perfiles de la submuestra. También calculamos el efecto marginal en la media (MEM), como comparación. En los regresores binarios, una derivada no es un cambio discreto 0→1: el contraste apropiado en probabilidades requiere cambiar una categoría por su referencia, manteniendo perfiles válidos.
+$$P(Y_i=j\mid X_i)=
+\Lambda(\kappa_j-X_i'\beta)
+-\Lambda(\kappa_{j-1}-X_i'\beta)$$
 
-## Estrategia de identificación
+Donde los parámetros kappa representan los umbrales que separan los siete estratos de personal ocupado y Lambda corresponde a la función de distribución logística:
 
-La investigación es **descriptiva y asociativa**, no causal. Comparamos establecimientos con características observadas semejantes y distintas distancias, controlando incluso por la estación más cercana. En términos estadísticos, el coeficiente de la distancia mide una asociación condicional dentro de esta especificación.
+$$
+\Lambda(z)=\frac{1}{1+e^{-z}}
+$$
+| Característica | Resultado | Descripción |
+|---|---|---|
+| **Máxima verosimilitud** | Estimamos 30 coeficientes y 6 umbrales mediante el algoritmo BFGS, el cual convergió después de 256 iteraciones. | A diferencia de MCO, este estimador respeta la naturaleza ordinal de la variable dependiente, permitiendo obtener probabilidades para cada estrato de personal ocupado. La convergencia numérica, sin embargo, no garantiza una correcta especificación del modelo. |
+| **Errores estándar** | Utilizamos errores estándar convencionales, sin agrupamiento geográfico. | Los establecimientos cercanos pueden compartir condiciones económicas no observadas, por lo que la dependencia espacial podría afectar la significancia estadística de los coeficientes. Una posible extensión consiste en agrupar los errores por AGEB. |
+| **Efectos marginales en la media (MEM)** | Evaluamos las derivadas en la media de los regresores. | La probabilidad de pertenecer a un estrato de seis o más personas presenta una pendiente de +1.632 puntos porcentuales por kilómetro adicional. Sin embargo, el perfil promedio no necesariamente representa un establecimiento real. |
+| **Efectos marginales promedio (AME)** | Calculamos las derivadas individuales y posteriormente las promediamos. | La probabilidad de pertenecer a un estrato de seis o más personas presenta una pendiente promedio de +1.397 puntos porcentuales por kilómetro adicional. Priorizamos esta medida porque considera la heterogeneidad de los establecimientos de nuestra submuestra. |
 
-No podemos asegurar que la localización de las estaciones o de los comercios sea exógena. La densidad poblacional, el flujo peatonal, el precio y la superficie del local, el ingreso de los habitantes o el acceso a otros medios de transporte pueden relacionarse tanto con la distancia como con el tamaño del establecimiento. Además, la distancia en línea recta no equivale a la accesibilidad real a pie. El modelo supone una pendiente común para los seis umbrales y una relación lineal de la distancia con el índice latente; la prueba de paralelismo no se completó en el cuaderno adjunto.
 
-En consecuencia, no medimos la creación de empleos por la inauguración del Cablebús, el cambio en la formalidad laboral ni el desplazamiento comercial. El personal ocupado es una medida ordinal de escala, no un indicador de formalidad.
+
+
+
+## **Estrategia de identificación**
+
+Nuestra investigación es de carácter **descriptivo y asociativo**, pues buscamos comprender cómo se relaciona la proximidad a las estaciones de la Línea 2 del Cablebús con la probabilidad de que los establecimientos comerciales pertenezcan a estratos superiores de personal ocupado, sin atribuir a la infraestructura de transporte un efecto causal sobre su tamaño. or consiguiente, interpretaremos los resultados como **asociaciones estadísticas condicionadas a las características observadas**, y no como evidencia de que la cercanía al transporte masivo genere un aumento o una disminución del personal ocupado.
+
+Para ello, incorporamos variables relacionadas con la actividad económica, la modalidad del establecimiento, el entorno comercial, la vialidad y la estación más cercana, con la finalidad de distinguir negocios con características similares y analizar en qué medida sus diferencias de localización se relacionan con su escala de operación. No obstante, para sostener una interpretación causal, tendríamos que asumir que, una vez consideradas estas características, la distancia a las estaciones es independiente de aquellos factores no observados que también se relacionan con el personal ocupado, supuesto que difícilmente podemos garantizar, ya que tanto la ubicación de los establecimientos como la de las estaciones pueden responder a condiciones económicas y geográficas preexistentes, tales como la densidad poblacional, el valor del suelo o la concentración de consumidores.
+
+
 
 ## Resultados principales
 
@@ -183,9 +203,9 @@ Las siguientes afirmaciones corresponden a los resultados de la submuestra rebal
 2. **Entorno:** frente a la referencia «sin registro», un establecimiento en una plaza comercial presenta *odds* de ubicarse en un estrato superior aproximadamente 3.79 veces mayores (IC: [3.02, 4.77]). La central de abasto presenta una asociación de magnitud semejante, 3.76 (IC: [3.20, 4.42]). El entorno que alberga al negocio parece importar para distinguir escalas de operación.
 3. **Modalidad:** frente a los negocios fijos, los semifijos presentan una razón de *odds* de 0.237 (IC: [0.181, 0.312]), equivalente a unas *odds* 76.3 % menores de superar un umbral. Esto no significa que la modalidad cause un menor tamaño; puede reflejar distintos requerimientos de espacio y operación.
 
-En probabilidades, el AME de la distancia para pertenecer a un estrato de seis o más personas es **+1.397 puntos porcentuales por kilómetro adicional** (MEM: +1.632 puntos porcentuales por kilómetro). Una mayor cercanía tiene la dirección contraria. No reportamos un intervalo para el AME porque no está calculado en la ejecución disponible. Tampoco interpretamos este resultado como una predicción calibrada para el universo original.
+En probabilidades, el AME de la distancia para pertenecer a un estrato de seis o más personas es **+1.397 puntos porcentuales por kilómetro adicional** (MEM: +1.632 puntos porcentuales por kilómetro).
 
-El hallazgo central no coincide con una expectativa simple de que los negocios mayores siempre se encuentren más cerca del Cablebús. Puede haber una composición comercial distinta alrededor de las estaciones y de las vialidades de mayor capacidad. Es una posibilidad que merecería investigarse con información de demanda, suelo y accesibilidad. Por último, la categoría tianguis tiene solo 32 observaciones en la submuestra y un error estándar de 44.977: su coeficiente es demasiado impreciso para formular una conclusión firme.
+El hallazgo central no coincide con una expectativa simple de que los negocios mayores siempre se encuentren más cerca del Cablebús, ya que puede haber una composición comercial distinta alrededor de las estaciones y de las vialidades de mayor capacidad. Por último, la categoría tianguis tiene solo 32 observaciones en la submuestra y un error estándar de 44.977: su coeficiente es demasiado impreciso para formular una conclusión firme.
 
 ## Verificación
 
@@ -242,12 +262,6 @@ En este repositorio, en la carpeta `código/` se encontrarán dos archivos .ipyn
 1. `código/01_Preparacion_bases_Cablebus.ipynb` — En este collab integramos las bases del DENUE y del STE para identificar los establecimientos comerciales de Iztapalapa y calcular su distancia a la estación más cercana de la Línea 2 del Cablebús. Construimos los indicadores binarios de las variables nominales y obtenemos una base de 52,990 establecimientos y 37 columnas, lista para la estimación econométrica.
 
 2. `código/02_Logit_Ordinal_Cablebus.ipynb` — Estimamos mediante máxima verosimilitud un modelo Logit ordinal con 30 regresores y una submuestra de 9,895 establecimientos. Analizamos la significancia estadística de los coeficientes, calculamos las probabilidades por estrato de personal ocupado y obtenemos los efectos marginales para comprender cómo se relaciona la distancia con la escala de los establecimientos comerciales.
-
-Para garantizar la continuidad y reproducibilidad del análisis, es importante ejecutar ambos cuadernos en el orden indicado, ya que la base generada en el primero constituye el insumo principal para la estimación del modelo econométrico en el segundo. Si se trabaja desde Google Colab, deberán seguirse los siguientes pasos:
-
-a) Subir `denue_inegi_09_.csv` y los cinco componentes de `STE_Cablebus_estaciones` al directorio de trabajo del archivo `01_Preparacion_bases_Cablebus.ipynb`. 
-b) Ejecutar `01_Preparacion_bases_Cablebus.ipynb` con el objetivo de generar el archivo `base_Ordinal_Logit.csv`, mismo que se encuentra en la carpeta `datos/`.
-c) Subir `base_Ordinal_Logit.csv` al entorno del segundo cuaderno llamado `02_Logit_Ordinal_Cablebus.ipynb` y ejecutarlo.
 
 
 
