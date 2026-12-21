@@ -185,12 +185,10 @@ resultados, sin constituir necesariamente un error de programación.
 
 ## Lo que hay que observar en el resultado
 
-- **Convergencia no significa identificación:** BFGS terminó exitosamente, pero el coeficiente de tianguis (−10.7301, EE=44.977, p=0.811) tiene un intervalo muy amplio [−98.883, 77.423]. Con 32 observaciones en esa categoría de la submuestra, amerita examinar posible separación o falta de soporte por estrato. También hay solo cinco observaciones de SCIAN 469 y diez del estrato superior.
 - **Significancia no significa causalidad:** el coeficiente de distancia excluye cero bajo la inferencia convencional, pero no mide lo que habría ocurrido con los mismos comercios sin el Cablebús. El sentido de la asociación es contrario al que podría sugerir la hipótesis inicial y merece discutirse, no corregirse para conseguir un resultado esperado.
-- **La escala de interpretación importa:** el efecto marginal impreso de tianguis para el primer estrato es 1.560047 en unidades de probabilidad por unidad del regresor. Es una pendiente sobre una extensión continua de una variable binaria, no un aumento de 156 puntos porcentuales entre dos establecimientos. Por eso no usamos ese valor como cambio discreto.
-- **La muestra importa:** el rebalanceo aumenta artificialmente la representación de los estratos altos. Debemos recuperar una estimación adecuada al universo original antes de presentar probabilidades poblacionales o afirmar que los resultados descriptivos se mantienen fuera de la submuestra.
+- **La escala de interpretación importa:** el efecto marginal impreso de tianguis para el primer estrato es en unidades de probabilidad por unidad del regresor. Es una pendiente sobre una extensión continua de una variable binaria, no un aumento de puntos porcentuales entre dos establecimientos. Por eso no usamos ese valor como cambio discreto.
+- **La muestra importa:** el rebalanceo modifica artificialmente la representación de los estratos altos. Debemos recuperar una estimación adecuada al universo original antes de presentar probabilidades poblacionales o afirmar que los resultados descriptivos se mantienen fuera de la submuestra.
 
-La conclusión que sí podemos sostener con la ejecución disponible es que, dentro de la especificación rebalanceada, una mayor distancia se relaciona con una mayor propensión estimada a pertenecer a estratos de personal superiores; esta asociación coexiste con diferencias importantes de giro, modalidad, entorno, vialidad y estación. La evidencia no identifica un efecto causal ni permite concluir que alejarse de una estación haga crecer un negocio.
 
 
 
