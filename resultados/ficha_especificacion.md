@@ -26,7 +26,7 @@
 | Cobertura geográfica | Alcaldía Iztapalapa (entidad 09, municipio 007); siete estaciones de la Línea 2 del Cablebús. |
 | Cobertura económica | Comercio al por menor (SCIAN 46) y preparación de alimentos y bebidas (SCIAN 722). |
 | Periodo | Único corte transversal; la edición y fecha exactas de las descargas originales quedan por validar. |
-| N esperado | 88,000 |
+| N esperado | 9895 |
 
 
 ### 2.1. Variable dependiente
