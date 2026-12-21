@@ -73,12 +73,14 @@ $$P(Y_i=j\mid X_i)=
 
 Donde los parámetros kappa representan los umbrales que separan los siete estratos de personal ocupado y Lambda corresponde a la función de distribución logística:
 
-Adicionalmente, nuestro trabajo presentó las siguientes características:
 $$
 \Lambda(z)=\frac{1}{1+e^{-z}}
 $$
+
+
+Adicionalmente, nuestro trabajo presentó las siguientes características:
 | Característica | Descripción |
-|---|---|---|
+|---|---|
 | **Máxima verosimilitud** | Estimamos 30 coeficientes y 6 umbrales mediante el algoritmo BFGS, el cual convergió después de 256 iteraciones. | 
 | **Errores estándar** | Utilizamos errores estándar convencionales, sin agrupamiento geográfico. | L
 | **Efectos marginales en la media (MEM)** | Evaluamos las derivadas en la media de los regresores. | 
