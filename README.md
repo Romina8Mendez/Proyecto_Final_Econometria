@@ -188,7 +188,7 @@ Asimismo, se recurrió a esta IA para plantear soluciones a los problemas de eje
 - Esri. (s. f.). *Acimutal equidistante*. https://doc.esri.com/es/arcgis-pro/latest/help/mapping/properties/azimuthal-equidistant.html
 - Instituto Nacional de Estadística y Geografía. (s.f.). *Directorio Estadístico Nacional de Unidades Económicas (DENUE)* 11/2026. https://www.inegi.org.mx/app/descarga/
 - Instituto Nacional de Estadística y Geografía. (2023, 28 de julio). *Sistema de Clasificación Industrial de América del Norte, México SCIAN 2023*. https://www.inegi.org.mx/scian/
-- McCullagh, P. (1980). Regression models for ordinal data. *Journal of the Royal Statistical Society: Series B, 42*(2), 109–142 (incluida la discusión). https://doi.org/10.1111/j.2517-6161.1980.tb01109.x
+- McCullagh, P. (1980). Regression models for ordinal data. *Journal of the Royal Statistical Society: Series B, 42*(2), 109–142 https://doi.org/10.1111/j.2517-6161.1980.tb01109.x
 - Secretaría de Movilidad de la Ciudad de México. (2026, 1 de septiembre). *Ubicación de líneas y estaciones/paradas del Servicio de Transportes Eléctricos*. Portal de Datos Abiertos. https://datos.cdmx.gob.mx/dataset/geolocalizacion-de-lineas-y-estaciones-paradas-del-servicio-de-transportes-electricos
 - Shrivastava, A. (2026, 26 de mayo). *Getting Started with PyProj in Python. LizardTech*. https://www.lizardtech.com/post/getting-started-with-pyproj-in-python
 - Statsmodels. (s. f.). *OrderedModel*. https://www.statsmodels.org/stable/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
