@@ -71,7 +71,7 @@ La exclusión de estos indicadores de la matriz de regresores nos permite evitar
 
 ## 3. Estimación del modelo Logit ordinal
 ### 3.1. Significancia estadística e interpretación de los coeficientes 
-El modelo fue estimado mediante máxima verosimilitud, utilizando el algoritmo BFGS, el cual alcanzó la convergencia después de 259 iteraciones. En total, estimamos 36 parámetros, correspondientes a 30 coeficientes y seis umbrales que delimitan los siete estratos de personal ocupado.
+El modelo fue estimado mediante máxima verosimilitud, utilizando el algoritmo BFGS, el cual alcanzó la convergencia después de 256 iteraciones. En total, estimamos 36 parámetros, correspondientes a 30 coeficientes y seis umbrales que delimitan los siete estratos de personal ocupado.
 
 Los criterios de información AIC y BIC, junto con la log-verosimilitud, nos proporcionan medidas para comparar esta especificación con modelos alternativos estimados sobre las mismas observaciones, aunque por sí solos no garantizan que el modelo se encuentre correctamente especificado.
 
