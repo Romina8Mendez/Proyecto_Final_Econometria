@@ -100,6 +100,7 @@ Además, es importante mencionar las siguientes características:
 |---|---|
 | **Distribución de la variable de respuesta** | Frecuencias absolutas y relativas de los estratos de personal ocupado antes y después del muestreo, con la finalidad de identificar cómo cambia la composición de la muestra. |
 | **Muestreo** | Realizar un muestreo del 14 % de las observaciones del estrato de 0 a 5 personas, conservando la totalidad de los estratos restantes, con la finalidad de reducir el predominio del primer estrato. |
+| **Selección de categorías de referencia** | Exclusión de los indicadores `scian_461`, `fijo`, `entorno_sin_registro`, `vialidad_calle` y `estacion_constitucion` de la matriz de regresores, con la finalidad de evitar problemas de multicolinealidad y establecer categorías de referencia para la interpretación de los coeficientes. |
 | **Estimación del modelo** | Coeficientes estimados, errores estándar, estadísticos z, valores p, intervalos de confianza al 95 % y umbrales que delimitan las categorías de respuesta. |
 | **Ajuste del modelo** | Número de observaciones, regresores y parámetros estimados, así como la convergencia del algoritmo, la log-verosimilitud y los criterios de información AIC y BIC. |
 | **Significancia estadística** | Identificación de los regresores estadísticamente significativos al nivel de significancia establecido, considerando el signo y la magnitud de sus coeficientes. |
@@ -121,7 +122,65 @@ Además, es importante mencionar las siguientes características:
 
 ---
 
-## Procedimiento de la actividad y verificación
+## Procedimiento de la actividad 
+1. **Escribe el código tú primero**, o al menos su esqueleto: qué se lee, qué se
+   transforma, qué se estima, qué se imprime.
+2. **Pásale esta ficha a un asistente de IA** y pídele la implementación.
+3. **Compara** lo que produjo con `Escribir_Con_Especificacion.ipynb`, que está verificada. No
+   compares el estilo del código: compara los **números**.
+4. **Anota las diferencias** y clasifícalas:
+
+## 4. Diferencias identificadas y clasificación
+
+### 4.1. Tabla comparativa de resultados
+
+| Indicador | Modelo original | Modelo generado por IA |
+|---|---:|---:|
+| Semilla aleatoria | 42 | 2027 |
+| Número de observaciones | 9,895 | 9,895 |
+| Número de regresores | 30 | 30 |
+| Parámetros estimados | 36 | 36 |
+| Coeficiente de distancia | 0.0961 | 0.0885 |
+| Valor p de la distancia | < 0.001 | < 0.001 |
+| Odds Ratio de distancia | 1.1008 | 1.0925 |
+| Variación de las odds (%) | 10.08 % | 9.25 % |
+| IC del 95 % de la OR | [1.0643, 1.1387] | [1.0566, 1.1297] |
+| Log-verosimilitud | -7,030.4 | -6,992.5 |
+| AME distancia (0 a 5 personas) | -0.01397 | -0.01276 |
+| MEM distancia (0 a 5 personas) | -0.01632 | -0.01497 |
+| Convergencia | Sí | Sí |
+
+### 4.2. Diferencias de estilo, sin efecto en los resultados
+
+La IA utilizó nombres de variables más cortos, redujo los
+comentarios, automatizó la selección de regresores y empleó
+operaciones vectorizadas para calcular los efectos marginales
+(AME y MEM). Estas diferencias modifican la estructura y
+eficiencia del código, manteniendo la metodología econométrica.
+
+### 4.3. Decisiones que el asistente tomó y la ficha no especificaba
+
+- **Semilla aleatoria:** utilizó `2027`, mientras que nuestro
+  modelo empleó `42`.
+- **Optimización:** estableció un máximo de 5,000 iteraciones
+  para el algoritmo BFGS.
+- **Perfil de predicción:** utilizó las categorías de referencia
+  y la distancia mediana, mientras que nosotros definimos un
+  establecimiento con características específicas.
+- **Reponderación:** incorporó un ajuste adicional de las
+  probabilidades para compensar el submuestreo.
+- **Significancia estadística:** estableció explícitamente un
+  nivel de significancia del 5 %.
+
+### 4.4. Errores que cambian un número
+
+Las diferencias numéricas observadas se explican principalmente
+por la elección de una semilla aleatoria distinta, que modifica
+las observaciones seleccionadas durante el muestreo, aun cuando
+ambos modelos conservan el mismo tamaño muestral.Esto representa una limitación en la reproducibilidad de los
+resultados, sin constituir necesariamente un error de programación.
+
+
 
 
 
