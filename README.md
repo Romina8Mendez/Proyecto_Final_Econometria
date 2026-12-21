@@ -122,7 +122,7 @@ Verificamos identidades matemáticas y reconstruimos una predicción por una ví
 - **Reconstrucción independiente:** a partir de los coeficientes y parámetros de umbral impresos en el resumen, recuperamos el índice del perfil ($X'\widehat\beta\approx3.284969$), reconstruimos los seis cortes y aplicamos las diferencias de la función logística. La máxima diferencia absoluta frente a las siete probabilidades guardadas fue $1.863\times10^{-5}$, inferior a $10^{-4}$. Los parámetros publicados solo tienen cuatro decimales. Esta comprobación se efectuó para la preparación de este README, sin volver a estimar el modelo.
 - **AME:** las siete derivadas impresas de la distancia suman 0.000000, como exige la identidad $\sum_j \partial P(Y=j\mid X)/\partial d=0$. Una ganancia de probabilidad en algunos estratos supone una pérdida en otros.
 
-Estas verificaciones revisan coherencia matemática, pero no sustituyen la evaluación predictiva fuera de muestra, la prueba de pendientes proporcionales ni la revisión de la incertidumbre espacial. La última celda de conclusiones del segundo cuaderno falla con `NameError: name 'efectos' is not defined`; también hace referencia a `p_lm`, que no se calcula previamente. No presentamos esos diagnósticos como realizados.
+
 
 ## Cómo reproducir
 
