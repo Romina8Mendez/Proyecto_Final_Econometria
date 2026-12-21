@@ -99,6 +99,7 @@ Además, es importante mencionar las siguientes características:
 | Resultado o diagnóstico | Evidencia que debemos reportar |
 |---|---|
 | **Distribución de la variable de respuesta** | Frecuencias absolutas y relativas de los estratos de personal ocupado antes y después del muestreo, con la finalidad de identificar cómo cambia la composición de la muestra. |
+| **Muestreo** | Realizar un muestreo del 14 % de las observaciones del estrato de 0 a 5 personas, conservando la totalidad de los estratos restantes, con la finalidad de reducir el predominio del primer estrato. |
 | **Estimación del modelo** | Coeficientes estimados, errores estándar, estadísticos z, valores p, intervalos de confianza al 95 % y umbrales que delimitan las categorías de respuesta. |
 | **Ajuste del modelo** | Número de observaciones, regresores y parámetros estimados, así como la convergencia del algoritmo, la log-verosimilitud y los criterios de información AIC y BIC. |
 | **Significancia estadística** | Identificación de los regresores estadísticamente significativos al nivel de significancia establecido, considerando el signo y la magnitud de sus coeficientes. |
